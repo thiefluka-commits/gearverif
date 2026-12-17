@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearVerif — Comparateur de matos gaming 100 % vérifié</title>
+  <meta name="description" content="Compare les prix de tes écrans, consoles, claviers, souris, manettes et casques gaming uniquement chez des marchands français vérifiés." />
+
+  <!-- Police Inter via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            bg: '#0B0F17',
+            card: '#131B2B',
+            cardHover: '#192338',
+            borderSubtle: '#23304A',
+            trust: '#10B981',
+            action: '#3B82F6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0F17;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Scrollbar discrète */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23304A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #33456A;
+    }
+
+    /* Animation douce d'apparition des modales */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate {
+      animation: modalIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-trust/30 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVBAR (En-tête principal)                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-borderSubtle bg-bg/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo + Badge de confiance -->
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#top" class="flex items-center gap-2.5 group" id="logoLink">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-trust to-action flex items-center justify-center shadow-lg shadow-trust/20 shrink-0">
+            <!-- Icône SVG Bouclier / Check -->
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-white">
+            Gear<span class="text-trust">Verif</span>
+          </span>
+        </a>
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-trust/10 text-trust border border-trust/25 whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-trust animate-pulse"></span>
+          Vendeurs 100 % vérifiés
+        </span>
+      </div>
+
+      <!-- Onglets de navigation principaux -->
+      <nav class="flex items-center gap-1 bg-card p-1 rounded-xl border border-borderSubtle" aria-label="Navigation principale">
+        <button
+          id="tabProducts"
+          type="button"
+          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-action text-white shadow-sm"
+        >
+          Comparateur de produits
+        </button>
+        <button
+          id="tabMerchants"
+          type="button"
+          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5"
+        >
+          Sites vérifiés
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENU PRINCIPAL                                                      -->
+  <!-- ===================================================================== -->
+  <main id="top" class="flex-1">
+
+    <!-- 2. SECTION HERO COMPACTE -->
+    <section class="relative overflow-hidden border-b border-borderSubtle bg-gradient-to-b from-card/60 to-bg">
+      <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: radial-gradient(circle at 20% 20%, #10B981 0%, transparent 38%), radial-gradient(circle at 80% 10%, #3B82F6 0%, transparent 35%);"></div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 text-center">
+        <div class="inline-flex md:hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-trust/10 text-trust border border-trust/25 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-trust"></span>
+          Vendeurs 100 % vérifiés
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Trouve ton matos gaming au meilleur prix, <span class="text-trust">sans arnaque</span>
+        </h1>
+        <p class="mt-3 sm:mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+          Écrans, consoles, claviers, souris, manettes et casques : nous comparons uniquement des boutiques françaises et européennes fiables (neuf &amp; reconditionné vérifié).
+        </p>
+
+        <!-- Barre de recherche en temps réel -->
+        <div class="mt-6 max-w-2xl mx-auto">
+          <div class="relative">
+            <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Rechercher un produit ou un site (ex : PS5 Slim, écran 144Hz, DualSense, LDLC...)"
+              class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-card border border-borderSubtle text-sm sm:text-base text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-action/60 focus:border-action transition-all shadow-lg shadow-black/20"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              aria-label="Effacer la recherche"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VUE : COMPARATEUR DE PRODUITS -->
+    <section id="productsView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Filtres par catégorie (pilules) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div id="categoryFilters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par catégorie">
+          <!-- Injecté en JavaScript -->
+        </div>
+        <p id="productsCount" class="text-xs sm:text-sm text-slate-400 whitespace-nowrap"></p>
+      </div>
+
+      <!-- Grille de produits -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Injecté en JavaScript -->
+      </div>
+
+      <!-- État vide recherche -->
+      <div id="productsEmpty" class="hidden text-center py-16 px-4 bg-card rounded-2xl border border-borderSubtle">
+        <p class="text-lg font-semibold text-white">Aucun produit trouvé</p>
+        <p class="text-sm text-slate-400 mt-1">Essaie un autre mot-clé ou réinitialise le filtre de catégorie.</p>
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          class="mt-4 px-4 py-2 rounded-xl bg-action hover:bg-blue-500 text-white text-sm font-semibold transition-colors"
+        >
+          Afficher tout le catalogue
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. VUE : SITES VÉRIFIÉS -->
+    <section id="merchantsView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Annuaire des sites vérifiés</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Marchands sélectionnés pour leur fiabilité en France, leurs garanties et la qualité de leur SAV.
+          </p>
+        </div>
+        <p id="merchantsCount" class="text-xs sm:text-sm text-slate-400 whitespace-nowrap"></p>
+      </div>
+
+      <div id="merchantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Injecté en JavaScript -->
+      </div>
+
+      <div id="merchantsEmpty" class="hidden text-center py-16 px-4 bg-card rounded-2xl border border-borderSubtle">
+        <p class="text-lg font-semibold text-white">Aucun marchand trouvé</p>
+        <p class="text-sm text-slate-400 mt-1">Essaie de chercher "Amazon", "LDLC", "Fnac" ou "Back Market".</p>
+      </div>
+    </section>
+
+    <!-- 5. BANDEAU DISCRET PRÊT POUR LA MONÉTISATION (Google AdSense) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+      <div class="rounded-2xl border border-dashed border-borderSubtle bg-card/60 px-4 py-5 text-center">
+        <!--
+          ===================================================================
+          EMPLACEMENT PUBLICITAIRE GOOGLE ADSENSE (À activer plus tard)
+          1. Inscris ton site sur https://adsense.google.com quand tu as du trafic.
+          2. Colle ton script <ins class="adsbygoogle" ...></ins> ci-dessous.
+          3. Supprime le bloc factice "Espace partenaire / publicitaire".
+          ===================================================================
+        -->
+        <span class="inline-block text-[10px] font-semibold uppercase tracking-widest text-slate-500 border border-borderSubtle rounded px-2 py-0.5 mb-2">
+          Publicité / Emplacement monétisation
+        </span>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Espace réservé pour un bandeau publicitaire discret (Google AdSense ou offre partenaire vérifiée).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PIED DE PAGE (Footer)                                               -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-borderSubtle bg-card/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex items-center gap-2">
+            <span class="text-base font-extrabold text-white">Gear<span class="text-trust">Verif</span></span>
+            <span class="text-xs text-slate-500">• Matos gaming physique vérifié</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <strong>Transparence :</strong> Certains liens sont affiliés : cela ne change rien au prix pour vous et soutient le site.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+          <button type="button" id="openLegalBtn" class="text-slate-300 hover:text-white transition-colors underline underline-offset-4 decoration-borderSubtle hover:decoration-white">
+            Mentions légales
+          </button>
+          <button type="button" id="openPrivacyBtn" class="text-slate-300 hover:text-white transition-colors underline underline-offset-4 decoration-borderSubtle hover:decoration-white">
+            Politique de confidentialité
+          </button>
+          <span class="text-slate-500">© <span id="currentYear"></span> GearVerif</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 1 : COMPARATEUR D'OFFRES D'UN PRODUIT                           -->
+  <!-- ===================================================================== -->
+  <div id="offerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">
+    <div class="modal-animate w-full max-w-3xl max-h-[90vh] flex flex-col bg-card border border-borderSubtle rounded-2xl shadow-2xl overflow-hidden">
+      <!-- En-tête modale -->
+      <div class="flex items-start justify-between gap-4 p-5 border-b border-borderSubtle">
+        <div>
+          <span id="offerModalCategory" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-action/15 text-blue-300 border border-action/30 mb-2"></span>
+          <h3 id="offerModalTitle" class="text-xl font-bold text-white"></h3>
+          <p id="offerModalSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+        </div>
+        <button id="closeOfferModalBtn" type="button" aria-label="Fermer la fenêtre" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Corps modale : Tableau comparatif -->
+      <div class="p-5 overflow-y-auto flex-1">
+        <!-- Avertissement démonstration -->
+        <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <span>Prix indicatifs de démonstration — à mettre à jour avec tes liens affiliés.</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-borderSubtle">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-bg/80 text-slate-400 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Marchand</th>
+                <th class="px-4 py-3 font-semibold">Confiance</th>
+                <th class="px-4 py-3 font-semibold">État</th>
+                <th class="px-4 py-3 font-semibold">Livraison</th>
+                <th class="px-4 py-3 font-semibold text-right">Prix</th>
+                <th class="px-4 py-3 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="offerModalBody" class="divide-y divide-borderSubtle">
+              <!-- Injecté en JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pied de modale -->
+      <div class="px-5 py-3.5 border-t border-borderSubtle bg-bg/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Trié automatiquement du moins cher au plus cher.</span>
+        <span>Les liens externes s'ouvrent dans un nouvel onglet.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 2 : MENTIONS LÉGALES & CONFIDENTIALITÉ                          -->
+  <!-- ===================================================================== -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-animate w-full max-w-xl max-h-[85vh] flex flex-col bg-card border border-borderSubtle rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-4 p-5 border-b border-borderSubtle">
+        <h3 id="infoModalTitle" class="text-lg font-bold text-white"></h3>
+        <button id="closeInfoModalBtn" type="button" aria-label="Fermer la fenêtre" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="infoModalContent" class="p-5 overflow-y-auto text-sm text-slate-300 space-y-3 leading-relaxed">
+        <!-- Injecté en JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT PRINCIPAL — DONNÉES CENTRALISÉES & LOGIQUE INTERACTIVE          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * 1. TES DONNÉES À MODIFIER FACILEMENT (Prix, noms, liens affiliés)
+     * =====================================================================
+     * Astuce : remplace simplement les valeurs `url` par tes vrais liens
+     * d'affiliation (Amazon Partenaires, Awin, Rakuten, CJ Affiliate, etc.).
+     */
+
+    // Les 6 catégories strictes du site
+    const CATEGORIES = [
+      'Tout',
+      'Écrans',
+      'Consoles',
+      'Claviers',
+      'Souris',
+      'Manettes',
+      'Casques'
+    ];
+
+    // Annuaire des 8 marchands français vérifiés
+    const MERCHANTS = [
+      {
+        id: 'amazon',
+        name: 'Amazon',
+        type: 'Vendeur officiel',
+        trustBadge: '✅ Officiel',
+        rating: 4.8,
+        strengths: 'Livraison Prime ultra-rapide, stock massif et retours très simples sous 30 jours.',
+        warranty: '2 ans légaux • Retour 30 j',
+        url: 'https://www.amazon.fr' // <-- Remplace par ton lien affilié
+      },
+      {
+        id: 'fnac',
+        name: 'Fnac',
+        type: 'Vendeur officiel',
+        trustBadge: '✅ Officiel',
+        rating: 4.6,
+        strengths: 'Retrait gratuit en magasin sous 1 h, carte Fnac+ et large choix consoles/accessoires.',
+        warranty: '2 ans légaux • Retour 15 j',
+        url: 'https://www.fnac.com' // <-- Remplace par ton lien affilié
+      },
+      {
+        id: 'boulanger',
+        name: 'Boulanger',
+        type: 'Vendeur officiel',
+        trustBadge: '✅ Officiel',
+        rating: 4.7,
+        strengths: 'SAV physique très sérieux en France, click & collect rapide et offres adhérents.',
+        warranty: '2 ans légaux • Retour 15 j',
+        url: 'https://www.boulanger.com' // <-- Remplace par ton lien affilié
+      },
+      {
+        id: 'cdiscount',
+        name: 'Cdiscount',
+        type: 'Vendeur officiel',
+        trustBadge: '✅ Officiel',
+        rating: 4.2,
+        strengths: 'Promos agressives toute l’année (bien privilégier les produits vendus et expédiés par Cdiscount).',
+        warranty: '2 ans légaux • Retour 14 j',
+        url: 'https://www.cdiscount.com' // <-- Remplace par ton lien affilié
+      },
+      {
+        id: 'ldlc',
+        name: 'LDLC',
+        type: 'Spécialiste PC',
+        trustBadge: '✅ Officiel',
+        rating: 4.8,
+        strengths: 'Référence historique française PC/Gaming, fiches techniques fiables et excellent SAV.',
+        warranty: '2 ans (3 ans sur gammes LDLC)',
+        url: 'https://www.ldlc.com' // <-- Remplace par ton lien affilié
+      },
+      {
+        id: 'materielnet',
+        name: 'Materiel.net',
+        type: 'Spécialiste PC',
+        trustBadge: '✅ Officiel',
+        rating: 4.7,
+        strengths: 'Emballage soigné, expertise écrans/périphériques et conseillers techniques compétents.',
+        warranty: '2 ans légaux • Retour 14 j',
+        url: 'https://www.materiel.net' // <-- Remplace par ton lien affilié
+      },
+      {
+        id: 'topachat',
+        name: 'TopAchat',
+        type: 'Spécialiste PC',
+        trustBadge: '✅ Officiel',
+        rating: 4.6,
+        strengths: 'Très bons prix sur les périphériques gaming (claviers, souris, casques) et écrans.',
+        warranty: '2 ans légaux • Retour 14 j',
+        url: 'https://www.topachat.com' // <-- Remplace par ton lien affilié
+      },
+      {
+        id: 'backmarket',
+        name: 'Back Market',
+        type: 'Reconditionné vérifié',
+        trustBadge: '♻️ Reconditionné vérifié',
+        rating: 4.5,
+        strengths: 'Reconditionneurs contrôlés, idéal pour payer moins cher une console ou un écran garanti.',
+        warranty: '12 mois min. • Retour 30 j',
+        url: 'https://www.backmarket.fr' // <-- Remplace par ton lien affilié
+      }
+    ];
+
+    // Catalogue de 12 produits réalistes couvrant exactement les 6 catégories
+    const PRODUCTS = [
+      // --- CONSOLES ---
+      {
+        id: 'ps5-slim',
+        name: 'PlayStation 5 Slim Standard',
+        category: 'Consoles',
+        subtitle: 'Lecteur disque • SSD 1 To • 4K 120 Hz',
+        offers: [
+          { merchant: 'Back Market', badge: '♻️ Reconditionné vérifié', condition: 'Reconditionné', shipping: 'Gratuite (3–5 j)', price: 429, url: 'https://www.backmarket.fr' },
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 479, url: 'https://www.amazon.fr' },
+          { merchant: 'Cdiscount', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2–4 j)', price: 484, url: 'https://www.cdiscount.com' },
+          { merchant: 'Fnac', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Retrait 1h / Gratuite', price: 499, url: 'https://www.fnac.com' },
+          { merchant: 'Boulanger', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2 j)', price: 499, url: 'https://www.boulanger.com' }
+        ]
+      },
+      {
+        id: 'switch-2',
+        name: 'Nintendo Switch 2',
+        category: 'Consoles',
+        subtitle: 'Hybride portable & salon • Écran HD fluide',
+        offers: [
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 419, url: 'https://www.amazon.fr' },
+          { merchant: 'Cdiscount', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,99 € (3 j)', price: 424, url: 'https://www.cdiscount.com' },
+          { merchant: 'Fnac', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Retrait 1h / Gratuite', price: 439, url: 'https://www.fnac.com' },
+          { merchant: 'Boulanger', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2 j)', price: 439, url: 'https://www.boulanger.com' }
+        ]
+      },
+
+      // --- ÉCRANS ---
+      {
+        id: 'ecran-27-ips',
+        name: 'Écran gaming 27" 144Hz/165Hz IPS',
+        category: 'Écrans',
+        subtitle: 'QHD 1440p • 1 ms • Compatible FreeSync / G-Sync',
+        offers: [
+          { merchant: 'TopAchat', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2–3 j)', price: 219, url: 'https://www.topachat.com' },
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 229, url: 'https://www.amazon.fr' },
+          { merchant: 'LDLC', badge: '✅ Officiel', condition: 'Neuf', shipping: '6,95 € (24–48h)', price: 249, url: 'https://www.ldlc.com' },
+          { merchant: 'Materiel.net', badge: '✅ Officiel', condition: 'Neuf', shipping: '6,95 € (48h)', price: 254, url: 'https://www.materiel.net' }
+        ]
+      },
+      {
+        id: 'ecran-24-120hz',
+        name: 'Écran gaming 24" 120Hz Full HD',
+        category: 'Écrans',
+        subtitle: '1080p • Idéal console & PC compact • 1 ms',
+        offers: [
+          { merchant: 'Back Market', badge: '♻️ Reconditionné vérifié', condition: 'Reconditionné', shipping: 'Gratuite (3–5 j)', price: 99, url: 'https://www.backmarket.fr' },
+          { merchant: 'Cdiscount', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (3 j)', price: 119, url: 'https://www.cdiscount.com' },
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 124, url: 'https://www.amazon.fr' },
+          { merchant: 'Boulanger', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2 j)', price: 139, url: 'https://www.boulanger.com' }
+        ]
+      },
+
+      // --- CLAVIERS ---
+      {
+        id: 'clavier-65-wireless',
+        name: 'Clavier mécanique 65% sans fil',
+        category: 'Claviers',
+        subtitle: 'Format compact • Switches linéaires • BT / 2,4 GHz',
+        offers: [
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 89, url: 'https://www.amazon.fr' },
+          { merchant: 'TopAchat', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (2–3 j)', price: 94, url: 'https://www.topachat.com' },
+          { merchant: 'LDLC', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (48h)', price: 99, url: 'https://www.ldlc.com' },
+          { merchant: 'Materiel.net', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (48h)', price: 104, url: 'https://www.materiel.net' }
+        ]
+      },
+      {
+        id: 'clavier-tkl-gaming',
+        name: 'Clavier gaming TKL filaire',
+        category: 'Claviers',
+        subtitle: 'Sans pavé numérique • RGB • AZERTY France',
+        offers: [
+          { merchant: 'Cdiscount', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (3 j)', price: 59, url: 'https://www.cdiscount.com' },
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 64, url: 'https://www.amazon.fr' },
+          { merchant: 'Fnac', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Retrait 1h / Gratuite', price: 69, url: 'https://www.fnac.com' },
+          { merchant: 'LDLC', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (48h)', price: 74, url: 'https://www.ldlc.com' }
+        ]
+      },
+
+      // --- SOURIS ---
+      {
+        id: 'souris-ultralegere',
+        name: 'Souris sans fil ultralégère',
+        category: 'Souris',
+        subtitle: 'Moins de 60 g • Capteur optique haute précision',
+        offers: [
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 79, url: 'https://www.amazon.fr' },
+          { merchant: 'TopAchat', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (2–3 j)', price: 84, url: 'https://www.topachat.com' },
+          { merchant: 'LDLC', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (48h)', price: 89, url: 'https://www.ldlc.com' },
+          { merchant: 'Fnac', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Retrait 1h / Gratuite', price: 94, url: 'https://www.fnac.com' }
+        ]
+      },
+      {
+        id: 'souris-esports-ergo',
+        name: 'Souris esports ergonomique',
+        category: 'Souris',
+        subtitle: 'Prise main droite • Switches optiques • 2,4 GHz',
+        offers: [
+          { merchant: 'Back Market', badge: '♻️ Reconditionné vérifié', condition: 'Reconditionné', shipping: 'Gratuite (3–5 j)', price: 49, url: 'https://www.backmarket.fr' },
+          { merchant: 'Cdiscount', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (3 j)', price: 62, url: 'https://www.cdiscount.com' },
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 65, url: 'https://www.amazon.fr' },
+          { merchant: 'Materiel.net', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (48h)', price: 72, url: 'https://www.materiel.net' }
+        ]
+      },
+
+      // --- MANETTES ---
+      {
+        id: 'manette-dualsense',
+        name: 'Manette DualSense PS5',
+        category: 'Manettes',
+        subtitle: 'Retour haptique • Gâchettes adaptatives • PS5 / PC',
+        offers: [
+          { merchant: 'Back Market', badge: '♻️ Reconditionné vérifié', condition: 'Reconditionné', shipping: 'Gratuite (3–5 j)', price: 46, url: 'https://www.backmarket.fr' },
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 59, url: 'https://www.amazon.fr' },
+          { merchant: 'Cdiscount', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2–4 j)', price: 61, url: 'https://www.cdiscount.com' },
+          { merchant: 'Fnac', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Retrait 1h / Gratuite', price: 69, url: 'https://www.fnac.com' },
+          { merchant: 'Boulanger', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2 j)', price: 69, url: 'https://www.boulanger.com' }
+        ]
+      },
+      {
+        id: 'manette-xbox-series',
+        name: 'Manette Xbox Series sans fil',
+        category: 'Manettes',
+        subtitle: 'Compatible Xbox & PC • Bluetooth • Poignée texturée',
+        offers: [
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 49, url: 'https://www.amazon.fr' },
+          { merchant: 'Cdiscount', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (3 j)', price: 52, url: 'https://www.cdiscount.com' },
+          { merchant: 'Fnac', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Retrait 1h / Gratuite', price: 59, url: 'https://www.fnac.com' },
+          { merchant: 'Boulanger', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2 j)', price: 59, url: 'https://www.boulanger.com' }
+        ]
+      },
+
+      // --- CASQUES ---
+      {
+        id: 'casque-sans-fil',
+        name: 'Casque gaming sans fil multi-plateforme',
+        category: 'Casques',
+        subtitle: 'Dongle 2,4 GHz faible latence • Autonomie 30 h+',
+        offers: [
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 99, url: 'https://www.amazon.fr' },
+          { merchant: 'TopAchat', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (2–3 j)', price: 109, url: 'https://www.topachat.com' },
+          { merchant: 'Fnac', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Retrait 1h / Gratuite', price: 119, url: 'https://www.fnac.com' },
+          { merchant: 'LDLC', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (48h)', price: 119, url: 'https://www.ldlc.com' }
+        ]
+      },
+      {
+        id: 'casque-filaire-hifi',
+        name: 'Casque filaire hi-fi gaming',
+        category: 'Casques',
+        subtitle: 'Son stéréo précis • Micro détachable • Jack 3,5 mm',
+        offers: [
+          { merchant: 'Back Market', badge: '♻️ Reconditionné vérifié', condition: 'Reconditionné', shipping: 'Gratuite (3–5 j)', price: 44, url: 'https://www.backmarket.fr' },
+          { merchant: 'Amazon', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (Prime 24h)', price: 69, url: 'https://www.amazon.fr' },
+          { merchant: 'Materiel.net', badge: '✅ Officiel', condition: 'Neuf', shipping: '4,95 € (48h)', price: 74, url: 'https://www.materiel.net' },
+          { merchant: 'Boulanger', badge: '✅ Officiel', condition: 'Neuf', shipping: 'Gratuite (2 j)', price: 79, url: 'https://www.boulanger.com' }
+        ]
+      }
+    ];
+
+    /**
+     * =====================================================================
+     * 2. ÉTAT DE L'APPLICATION & SÉLECTEURS DOM
+     * =====================================================================
+     */
+    let activeTab = 'products'; // 'products' | 'merchants'
+    let activeCategory = 'Tout';
+    let searchQuery = '';
+
+    const tabProducts = document.getElementById('tabProducts');
+    const tabMerchants = document.getElementById('tabMerchants');
+    const logoLink = document.getElementById('logoLink');
+    const productsView = document.getElementById('productsView');
+    const merchantsView = document.getElementById('merchantsView');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const categoryFilters = document.getElementById('categoryFilters');
+    const productsGrid = document.getElementById('productsGrid');
+    const productsCount = document.getElementById('productsCount');
+    const productsEmpty = document.getElementById('productsEmpty');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const merchantsGrid = document.getElementById('merchantsGrid');
+    const merchantsCount = document.getElementById('merchantsCount');
+    const merchantsEmpty = document.getElementById('merchantsEmpty');
+
+    // Modales
+    const offerModal = document.getElementById('offerModal');
+    const offerModalCategory = document.getElementById('offerModalCategory');
+    const offerModalTitle = document.getElementById('offerModalTitle');
+    const offerModalSubtitle = document.getElementById('offerModalSubtitle');
+    const offerModalBody = document.getElementById('offerModalBody');
+    const closeOfferModalBtn = document.getElementById('closeOfferModalBtn');
+
+    const infoModal = document.getElementById('infoModal');
+    const infoModalTitle = document.getElementById('infoModalTitle');
+    const infoModalContent = document.getElementById('infoModalContent');
+    const closeInfoModalBtn = document.getElementById('closeInfoModalBtn');
+    const openLegalBtn = document.getElementById('openLegalBtn');
+    const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    /**
+     * =====================================================================
+     * 3. UTILITAIRES
+     * =====================================================================
+     */
+    function formatPrice(price) {
+      return new Intl.NumberFormat('fr-FR', {
+        style: 'currency',
+        currency: 'EUR',
+        minimumFractionDigits: Number.isInteger(price) ? 0 : 2
+      }).format(price);
+    }
+
+    function getCategoryIcon(category) {
+      switch (category) {
+        case 'Écrans':
+          return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path stroke-linecap="round" d="M8 20h8M12 16v4"/></svg>`;
+        case 'Consoles':
+          return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path stroke-linecap="round" d="M8 9h8M9 14h.01M15 14h.01"/></svg>`;
+        case 'Claviers':
+          return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path stroke-linecap="round" d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>`;
+        case 'Souris':
+          return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path stroke-linecap="round" d="M12 7v4"/></svg>`;
+        case 'Manettes':
+          return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12h4M8 10v4M15 11h.01M17 13h.01M4.5 9.5C5.2 7.4 7 6 9 6h6c2 0 3.8 1.4 4.5 3.5l1.2 4.2A3 3 0 0117.8 17c-1 0-1.9-.4-2.5-1.1L14 14.5h-4l-1.3 1.4A3.3 3.3 0 016.2 17a3 3 0 01-2.9-3.3l1.2-4.2z"/></svg>`;
+        case 'Casques':
+          return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13v-1a8 8 0 0116 0v1M4 13h2a1 1 0 011 1v4a1 1 0 01-1 1H5a2 2 0 01-2-2v-3a1 1 0 011-1zm16 0h-2a1 1 0 00-1 1v4a1 1 0 001 1h1a2 2 0 002-2v-3a1 1 0 00-1-1z"/></svg>`;
+        default:
+          return '';
+      }
+    }
+
+    function normalizeText(text) {
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    /**
+     * =====================================================================
+     * 4. RENDU DES FILTRES, PRODUITS ET MARCHANDS
+     * =====================================================================
+     */
+    function renderCategoryFilters() {
+      categoryFilters.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        const classes = isActive
+          ? 'bg-trust text-bg font-bold border-trust shadow-md shadow-trust/20'
+          : 'bg-card text-slate-300 border-borderSubtle hover:text-white hover:border-slate-500';
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm border transition-all ${classes}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      categoryFilters.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category');
+          renderCategoryFilters();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const q = normalizeText(searchQuery.trim());
+      const filtered = PRODUCTS.filter((product) => {
+        const matchesCat = activeCategory === 'Tout' || product.category === activeCategory;
+        const matchesSearch =
+          !q ||
+          normalizeText(product.name).includes(q) ||
+          normalizeText(product.category).includes(q) ||
+          normalizeText(product.subtitle).includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      productsCount.textContent = `${filtered.length} produit${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}`;
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = '';
+        productsEmpty.classList.remove('hidden');
+        return;
+      }
+
+      productsEmpty.classList.add('hidden');
+      productsGrid.innerHTML = filtered.map((product) => {
+        const sortedOffers = [...product.offers].sort((a, b) => a.price - b.price);
+        const bestPrice = sortedOffers[0].price;
+        const hasRefurb = sortedOffers.some((o) => o.condition === 'Reconditionné');
+        const conditionLabel = hasRefurb ? 'Neuf & Reconditionné' : 'Neuf uniquement';
+        const merchantCount = sortedOffers.length;
+
+        return `
+          <article class="flex flex-col bg-card border border-borderSubtle rounded-2xl p-5 hover:border-action/60 hover:bg-cardHover transition-all shadow-sm hover:shadow-lg hover:shadow-black/30">
+            <!-- Catégorie & Badge -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-bg text-slate-300 border border-borderSubtle">
+                ${getCategoryIcon(product.category)}
+                ${product.category}
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-trust/15 text-trust border border-trust/25">
+                Meilleur prix
+              </span>
+            </div>
+
+            <!-- Nom & sous-titre -->
+            <h3 class="text-base font-bold text-white leading-snug">${product.name}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 flex-1">${product.subtitle}</p>
+
+            <!-- Prix & métadonnées -->
+            <div class="mt-5 pt-4 border-t border-borderSubtle/80">
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-slate-400">À partir de</span>
+                  <span class="text-2xl font-extrabold text-trust">${formatPrice(bestPrice)}</span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-xs font-medium text-slate-300">${merchantCount} marchands</span>
+                  <span class="block text-[11px] text-slate-400">${conditionLabel}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-product-id="${product.id}"
+                class="compare-btn mt-4 w-full py-2.5 px-4 rounded-xl bg-action hover:bg-blue-500 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm"
+              >
+                Comparer les offres
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      productsGrid.querySelectorAll('.compare-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-product-id');
+          openOfferModal(id);
+        });
+      });
+    }
+
+    function renderMerchants() {
+      const q = normalizeText(searchQuery.trim());
+      const filtered = MERCHANTS.filter((m) => {
+        return (
+          !q ||
+          normalizeText(m.name).includes(q) ||
+          normalizeText(m.type).includes(q) ||
+          normalizeText(m.strengths).includes(q)
+        );
+      });
+
+      merchantsCount.textContent = `${filtered.length} site${filtered.length > 1 ? 's' : ''} vérifié${filtered.length > 1 ? 's' : ''}`;
+
+      if (filtered.length === 0) {
+        merchantsGrid.innerHTML = '';
+        merchantsEmpty.classList.remove('hidden');
+        return;
+      }
+
+      merchantsEmpty.classList.add('hidden');
+      merchantsGrid.innerHTML = filtered.map((m) => {
+        const isRefurb = m.type === 'Reconditionné vérifié';
+        const badgeStyle = isRefurb
+          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+          : 'bg-action/15 text-blue-300 border-action/30';
+
+        return `
+          <article class="flex flex-col bg-card border border-borderSubtle rounded-2xl p-5 hover:border-trust/50 hover:bg-cardHover transition-all">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">${m.name}</h3>
+                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}">
+                  ${m.type}
+                </span>
+              </div>
+              <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-bg border border-borderSubtle text-xs font-bold text-amber-300 shrink-0" title="Note de confiance">
+                <svg class="w-3.5 h-3.5 fill-amber-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>
+                ${m.rating.toFixed(1)}/5
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed flex-1">${m.strengths}</p>
+
+            <div class="mt-4 pt-3 border-t border-borderSubtle/80 space-y-3">
+              <div class="flex items-center gap-1.5 text-xs text-slate-400">
+                <svg class="w-4 h-4 text-trust shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>${m.warranty}</span>
+              </div>
+
+              <a
+                href="${m.url}"
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="w-full py-2.5 px-4 rounded-xl bg-bg hover:bg-action text-white border border-borderSubtle hover:border-action text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2"
+              >
+                Visiter le site
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 9v10a2 2 0 002 2h10" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * =====================================================================
+     * 5. GESTION DES ONGLETS & MODALES
+     * =====================================================================
+     */
+    function switchTab(tab) {
+      activeTab = tab;
+      if (tab === 'products') {
+        productsView.classList.remove('hidden');
+        merchantsView.classList.add('hidden');
+        tabProducts.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-action text-white shadow-sm';
+        tabMerchants.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5';
+        renderProducts();
+      } else {
+        productsView.classList.add('hidden');
+        merchantsView.classList.remove('hidden');
+        tabMerchants.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-action text-white shadow-sm';
+        tabProducts.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/5';
+        renderMerchants();
+      }
+    }
+
+    function openOfferModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const sortedOffers = [...product.offers].sort((a, b) => a.price - b.price);
+
+      offerModalCategory.textContent = product.category;
+      offerModalTitle.textContent = product.name;
+      offerModalSubtitle.textContent = product.subtitle;
+
+      offerModalBody.innerHTML = sortedOffers.map((offer, idx) => {
+        const isBest = idx === 0;
+        const rowClass = isBest ? 'bg-trust/5' : 'bg-transparent';
+        const priceClass = isBest ? 'text-trust font-extrabold' : 'text-white font-bold';
+        const bestBadge = isBest
+          ? `<span class="ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-trust text-bg uppercase">Top</span>`
+          : '';
+
+        return `
+          <tr class="${rowClass} hover:bg-white/5 transition-colors">
+            <td class="px-4 py-3.5 font-semibold text-white whitespace-nowrap">
+              ${offer.merchant} ${bestBadge}
+            </td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-xs text-slate-200">${offer.badge}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-xs text-slate-300">${offer.condition}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-xs text-slate-300">${offer.shipping}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-right text-base ${priceClass}">${formatPrice(offer.price)}</td>
+            <td class="px-4 py-3.5 whitespace-nowrap text-right">
+              <a
+                href="${offer.url}"
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-action hover:bg-blue-500 text-white text-xs font-semibold transition-colors"
+              >
+                Voir l'offre
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14M5 9v10a2 2 0 002 2h10" />
+                </svg>
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      offerModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeOfferModal() {
+      offerModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openInfoModal(type) {
+      if (type === 'legal') {
+        infoModalTitle.textContent = 'Mentions légales';
+        infoModalContent.innerHTML = `
+          <p><strong>Éditeur du site :</strong> GearVerif (projet indépendant — à compléter avec ton nom / pseudonyme et adresse e-mail de contact).</p>
+          <p><strong>Hébergement :</strong> Cloudflare Pages / Vercel / GitHub Pages (à préciser selon ton choix d'hébergeur gratuit).</p>
+          <p><strong>Affiliation &amp; prix :</strong> GearVerif est un comparateur et annuaire informatif. Les prix affichés sont indicatifs et peuvent évoluer sur le site du marchand. Certains liens sont des liens affiliés.</p>
+          <p><strong>Propriété intellectuelle :</strong> Les marques et noms de produits cités appartiennent à leurs propriétaires respectifs.</p>
+        `;
+      } else {
+        infoModalTitle.textContent = 'Politique de confidentialité';
+        infoModalContent.innerHTML = `
+          <p><strong>Collecte de données :</strong> GearVerif ne demande aucune création de compte et ne stocke pas de données personnelles.</p>
+          <p><strong>Liens externes :</strong> En cliquant sur « Voir l'offre » ou « Visiter le site », vous êtes redirigé vers un marchand tiers soumis à sa propre politique de confidentialité.</p>
+          <p><strong>Cookies &amp; publicité :</strong> Lorsque des bandeaux publicitaires (ex. Google AdSense) ou outils d'affiliation seront activés, un bandeau de consentement conforme au RGPD sera mis en place si nécessaire.</p>
+        `;
+      }
+      infoModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeInfoModal() {
+      infoModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * =====================================================================
+     * 6. ÉCOUTEURS D'ÉVÉNEMENTS
+     * =====================================================================
+     */
+    tabProducts.addEventListener('click', () => switchTab('products'));
+    tabMerchants.addEventListener('click', () => switchTab('merchants'));
+    logoLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      activeCategory = 'Tout';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      switchTab('products');
+      renderCategoryFilters();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      if (activeTab === 'products') {
+        renderProducts();
+      } else {
+        renderMerchants();
+      }
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      if (activeTab === 'products') {
+        renderProducts();
+      } else {
+        renderMerchants();
+      }
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'Tout';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCategoryFilters();
+      renderProducts();
+    });
+
+    closeOfferModalBtn.addEventListener('click', closeOfferModal);
+    offerModal.addEventListener('click', (e) => {
+      if (e.target === offerModal) closeOfferModal();
+    });
+
+    openLegalBtn.addEventListener('click', () => openInfoModal('legal'));
+    openPrivacyBtn.addEventListener('click', () => openInfoModal('privacy'));
+    closeInfoModalBtn.addEventListener('click', closeInfoModal);
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) closeInfoModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!offerModal.classList.contains('hidden')) closeOfferModal();
+        if (!infoModal.classList.contains('hidden')) closeInfoModal();
+      }
+    });
+
+    // Initialisation au chargement
+    renderCategoryFilters();
+    renderProducts();
+    renderMerchants();
+  </script>
+</body>
+</html>
